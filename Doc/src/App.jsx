@@ -45,6 +45,7 @@ import LabModule from './component/Lab/LabModule'
 import TokenMangement from './component/Admin/TokenMangement'
 import ViewPrescription from './component/Doctor/ViewPrescription'
 import EditPriscription from './component/Doctor/EditPriscription'
+import Welcome from './component/Login/Welcome'
 
 function App() {
   return (
@@ -77,7 +78,8 @@ function App() {
           <Route path="/view-prescription/:appointmentId"element={<ViewPrescription />}/>
           <Route path ='/edit-prescription/:appointmentId' element={<EditPriscription/>}/>
 
-          <Route path='/' element={<Login />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/' element={<Welcome />} />
           <Route path='/userregister' element={<User />} />
 
           <Route path='/registerdoctor' element={<RegisterDoctor />} />

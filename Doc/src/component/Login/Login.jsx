@@ -1,9 +1,11 @@
 
-import { useEffect, useState } from "react";
-import {Button,Card,Col,Container,Form,Row} from "react-bootstrap";
+import { useState } from "react";
+import { Button, Form } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { FaArrowLeft, FaArrowRight, FaHeartbeat, FaLock, FaShieldAlt } from "react-icons/fa";
 import API from "../../api/axiosConfig";
+import doctorImage from "../../assets/doc1.jpg";
+import "./Login.css";
 
 function Login() {
   const [name, setName] = useState("");
@@ -31,7 +33,7 @@ function Login() {
 
     try {
       // const result = await axios.post("http://localhost:5000/api/addLogin/login",body);
-     const result= await API.post("/api/addLogin/login", body);
+      const result = await API.post("/api/addLogin/login", body);
 
       localStorage.setItem("token", result.data.token);
 
@@ -63,92 +65,92 @@ function Login() {
   };
 
   return (
-    <Container fluid className="min-vh-100 d-flex align-items-center justify-content-center">
-      <Row className="justify-content-center w-100">
-        <Col lg={4} md={6} sm={10}>
-          <Card className="border-0 shadow-lg rounded-4">
-            <Card.Body className="p-5">
-              <div className="text-center mb-4">
-                <h2 className="fw-bold text-primary">HealthCare</h2>
-              </div>
+    <main className="login-page">
+      <header className="login-header">
+        <Link to="/" className="login-brand">
+          <span className="login-brand-icon"><FaHeartbeat /></span>
+          <span>Health<span>Care</span></span>
+        </Link>
+        <Link to="/" className="login-back-link"><FaArrowLeft /> Back to home</Link>
+      </header>
 
-              <Form noValidate validated={validated} onSubmit={addlogin}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Username / Email</Form.Label>
+      <section className="login-content">
+        <div className="login-promo">
+          <img src={doctorImage} alt="" className="login-promo-image" />
+          <div className="login-promo-overlay" />
+          <div className="login-promo-copy">
+            <span className="login-promo-kicker"><FaShieldAlt /> Your care, connected</span>
+            <h1>Welcome back.</h1>
+            <p>Sign in to manage appointments, lab tests, medicines, and equipment rentals in one place.</p>
+            <div className="login-promo-foot">
+              <span><FaLock /></span>
+              Your healthcare journey, all in one place
+            </div>
+          </div>
+        </div>
 
-                 
-                    <Form.Control
-                      type="email"
-                      placeholder="Enter Gmail address"
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      required
-                      pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
-                      isValid={
-                        name.trim() !== "" &&
-                        /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(name.trim())
-                      }
-                      isInvalid={
-                        name.trim() !== "" &&
-                        !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(name.trim())
-                      }
-                    />
-                    
-                    <Form.Control.Feedback type="valid">
-                        Valid Username or Gmail address!
-                    </Form.Control.Feedback>
-                    
-                    <Form.Control.Feedback type="invalid">
-                      Please enter a valid Username or Gmail address.
-                    </Form.Control.Feedback>
-                    
-                </Form.Group>
+        <div className="login-form-panel">
+          <div className="login-form-heading">
+            <span className="login-mobile-icon"><FaHeartbeat /></span>
+            <span className="login-welcome-label">WELCOME BACK</span>
+            <h2>Sign in to HealthCare</h2>
+            <p>Enter your account details to continue.</p>
+          </div>
 
-                <Form.Group className="mb-3">
-                  <Form.Label>Password</Form.Label>
+          <Form noValidate validated={validated} onSubmit={addlogin} className="login-form">
+            <Form.Group className="mb-4">
+              <Form.Label>Username / Email</Form.Label>
+              <Form.Control
+                type="email"
+                placeholder="Enter your Gmail address"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                required
+                pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+                isValid={
+                  name.trim() !== "" &&
+                  /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(name.trim())
+                }
+                isInvalid={
+                  name.trim() !== "" &&
+                  !/^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(name.trim())
+                }
+              />
+              <Form.Control.Feedback type="valid">
+                Valid Gmail address.
+              </Form.Control.Feedback>
+              <Form.Control.Feedback type="invalid">
+                Please enter a valid Gmail address.
+              </Form.Control.Feedback>
+            </Form.Group>
 
-                  <Form.Control
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    required
-                    isInvalid={validated && !password.trim()}
-                  />
+            <Form.Group className="mb-4">
+              <Form.Label>Password</Form.Label>
+              <Form.Control
+                type="password"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+                isInvalid={validated && !password.trim()}
+              />
+              <Form.Control.Feedback type="invalid">
+                Please enter your password.
+              </Form.Control.Feedback>
+            </Form.Group>
 
-                  <Form.Control.Feedback type="invalid">
-                    Please enter your password.
-                  </Form.Control.Feedback>
-                </Form.Group>
+            <Button className="login-submit-button" type="submit">
+              Sign in <FaArrowRight />
+            </Button>
 
-                <div className="d-grid">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="rounded-pill"
-                    type="submit"
-                  >
-                    Login
-                  </Button>
-                </div>
-
-                <hr />
-
-                <p className="text-center mb-0">
-                  Don't have an account?
-                  <Link
-                    to="/userregister"
-                    className="text-decoration-none fw-bold"
-                  >
-                    Create User
-                  </Link>
-                </p>
-              </Form>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-    </Container>
+            <p className="login-register-prompt">
+              New to HealthCare? <Link to="/userregister">Create an account</Link>
+            </p>
+          </Form>
+          <div className="login-secure-note"><FaLock /> Secure sign in to your healthcare account</div>
+        </div>
+      </section>
+    </main>
   );
 }
 

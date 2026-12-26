@@ -32,10 +32,10 @@ function User() {
       //   headers: { 'Content-Type': 'multipart/form-data' }
       // })
 
-       const result = await API.post("/api/user/userreg", formData, {
+      const result = await API.post("/api/user/userreg", formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
-      
+
 
       if (password !== confirmpsw) {
         alert("Password and Confirm Password do not match");
@@ -198,28 +198,25 @@ function User() {
 
             </Row>
 
-            <div className="text-center mt-4 d-flex justify-content-center gap-3">
+           <div className="d-grid d-sm-flex justify-content-center gap-2 gap-sm-3 mt-4">
 
-              <Button
-                variant="secondary"
-                size="lg"
-                className="px-5"
-                onClick={backtologin}
-              >
-                Back to Login
-              </Button>
-
-              <Button
-                variant="primary"
-                size="lg"
-                className="px-5"
-                type="submit"
-              >
-                Create User
-              </Button>
-
-            </div>
-
+             <Button
+               variant="secondary"
+               className="px-4 py-2"
+               onClick={backtologin}
+             >
+               Back to Login
+             </Button>
+           
+             <Button
+               variant="primary"
+               className="px-4 py-2"
+               type="submit"
+             >
+               Create User
+             </Button>
+           
+           </div>
           </Form>
 
         </Card.Body>
