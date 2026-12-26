@@ -11,59 +11,118 @@ function Login() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [validated, setValidated] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  const addlogin = async (event) => {
-    event.preventDefault();
+  // const addlogin = async (event) => {
+  //   event.preventDefault();
 
-    const form = event.currentTarget;
+  //   const form = event.currentTarget;
 
-    setValidated(true);
+  //   setValidated(true);
 
-    if (!form.checkValidity() || !name.trim() || !password.trim()) {
-      event.stopPropagation();
-      return;
-    }
+  //   if (!form.checkValidity() || !name.trim() || !password.trim()) {
+  //     event.stopPropagation();
+  //     return;
+  //   }
 
-    const body = {
-      name: name.trim(),
-      password
-    };
+  //   const body = {
+  //     name: name.trim(),
+  //     password
+  //   };
 
-    try {
-      // const result = await axios.post("http://localhost:5000/api/addLogin/login",body);
-      const result = await API.post("/api/addLogin/login", body);
+  //   try {
+  //     // const result = await axios.post("http://localhost:5000/api/addLogin/login",body);
+  //     const result = await API.post("/api/addLogin/login", body);
 
-      localStorage.setItem("token", result.data.token);
+  //     localStorage.setItem("token", result.data.token);
 
-      if (result.data.user.role === "user") {
-        localStorage.setItem("user", result.data.user._id);
-        navigate("/doctorpage");
-      } else if (result.data.user.role === "doctor") {
-        localStorage.setItem("doctor", result.data.doctor._id);
-        navigate("/docdashboard");
-      } else if (result.data.user.role === "admin") {
-        localStorage.setItem("admin", result.data.user._id);
-        navigate("/admindashboard");
-      } else if (result.data.user.role === "staff") {
-        localStorage.setItem("staff", result.data.user._id);
-        navigate("/staffdashboard");
-      } else if (result.data.user.role === "lab") {
-        if (result.data.lab?._id) {
-          localStorage.setItem("lab", result.data.lab._id);
-        } else {
-          localStorage.setItem("lab", result.data.user._id);
-        }
+  //     if (result.data.user.role === "user") {
+  //       localStorage.setItem("user", result.data.user._id);
+  //       navigate("/doctorpage");
+  //     } else if (result.data.user.role === "doctor") {
+  //       localStorage.setItem("doctor", result.data.doctor._id);
+  //       navigate("/docdashboard");
+  //     } else if (result.data.user.role === "admin") {
+  //       localStorage.setItem("admin", result.data.user._id);
+  //       navigate("/admindashboard");
+  //     } else if (result.data.user.role === "staff") {
+  //       localStorage.setItem("staff", result.data.user._id);
+  //       navigate("/staffdashboard");
+  //     } else if (result.data.user.role === "lab") {
+  //       if (result.data.lab?._id) {
+  //         localStorage.setItem("lab", result.data.lab._id);
+  //       } else {
+  //         localStorage.setItem("lab", result.data.user._id);
+  //       }
 
-        navigate("/labdashboard");
-      }
-    } catch (err) {
-      console.log("Login failed:", err);
-      alert("Invalid username or password. Please try again.");
-    }
+  //       navigate("/labdashboard");
+  //     }
+  //   } catch (err) {
+  //     console.log("Login failed:", err);
+  //     alert("Invalid username or password. Please try again.");
+  //   }
+  // };
+const addlogin = async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+
+  setValidated(true);
+
+  if (!form.checkValidity() || !name.trim() || !password.trim()) {
+    event.stopPropagation();
+    return;
+  }
+
+  const body = {
+    name: name.trim(),
+    password
   };
 
+  try {
+    setLoading(true);
+
+    const result = await API.post("/api/addLogin/login", body);
+
+    localStorage.setItem("token", result.data.token);
+
+    if (result.data.user.role === "user") {
+      localStorage.setItem("user", result.data.user._id);
+      navigate("/doctorpage");
+    } else if (result.data.user.role === "doctor") {
+      localStorage.setItem("doctor", result.data.doctor._id);
+      navigate("/docdashboard");
+    } else if (result.data.user.role === "admin") {
+      localStorage.setItem("admin", result.data.user._id);
+      navigate("/admindashboard");
+    } else if (result.data.user.role === "staff") {
+      localStorage.setItem("staff", result.data.user._id);
+      navigate("/staffdashboard");
+    } else if (result.data.user.role === "lab") {
+      localStorage.setItem(
+        "lab",
+        result.data.lab?._id || result.data.user._id
+      );
+      navigate("/labdashboard");
+    }
+
+  } catch (err) {
+    console.log("Login failed:", err);
+
+    if (err.code === "ECONNABORTED") {
+      alert("Server is taking too long. Please try again.");
+    } else if (!err.response) {
+      alert("Unable to connect to server. Please try again.");
+    } else {
+      alert(err.response.data.message || "Invalid username or password.");
+    }
+
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <main className="login-page">
       <header className="login-header">
@@ -139,9 +198,14 @@ function Login() {
               </Form.Control.Feedback>
             </Form.Group>
 
-            <Button className="login-submit-button" type="submit">
-              Sign in <FaArrowRight />
-            </Button>
+           <Button
+            className="login-submit-button"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Connecting to server..." : "Sign in"}
+            {!loading && <FaArrowRight />}
+          </Button>
 
             <p className="login-register-prompt">
               New to HealthCare? <Link to="/userregister">Create an account</Link>
